@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Lucro Pecuário</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 p-4 font-sans">
+
+    <div class="max-w-md mx-auto bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border border-gray-700">
+        <div class="bg-green-600 p-6 text-center">
+            <h1 class="text-2xl font-bold">Calculadora de Lucro</h1>
+            <p class="text-green-100 text-sm">Ciclo Curto: Recria e Engorda</p>
+        </div>
+
+        <div class="p-6 space-y-4">
+            <!-- Entradas -->
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Valor de Compra (R$)</label>
+                <input type="number" id="vlrCompra" placeholder="Ex: 2500" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:border-green-500">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Peso Compra (kg)</label>
+                    <input type="number" id="pesoCompra" placeholder="Ex: 300" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Peso Venda (kg)</label>
+                    <input type="number" id="pesoVenda" placeholder="Ex: 500" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Total Dias</label>
+                    <input type="number" id="dias" placeholder="Ex: 90" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Custo Diário (R$)</label>
+                    <input type="number" id="custoDia" placeholder="Ex: 12.50" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Preço de Venda (R$ por @)</label>
+                <input type="number" id="precoArroba" placeholder="Ex: 260" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white">
+            </div>
+
+            <button onclick="calcular()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg transition duration-200 mt-4 uppercase">
+                Calcular Lucro Final
+            </button>
+
+            <!-- Resultado -->
+            <div id="resultado" class="hidden mt-6 p-4 bg-gray-900 rounded-2xl border-t-4 border-green-500 animate-pulse">
+                <p class="text-center text-gray-400 text-sm uppercase">Lucro Estimado por Animal</p>
+                <p id="valorLucro" class="text-center text-3xl font-black text-green-400">R$ 0,00</p>
+                
+                <div class="mt-4 grid grid-cols-2 text-xs border-t border-gray-700 pt-4 gap-2">
+                    <p>Investimento: <span id="resInvest" class="text-white font-bold"></span></p>
+                    <p>Faturamento: <span id="resFat" class="text-white font-bold"></span></p>
+                    <p>@ Produzidas: <span id="resArroba" class="text-white font-bold"></span></p>
+                    <p>ROI: <span id="resROI" class="text-white font-bold"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            // Pegando os valores
+            const vlrCompra = parseFloat(document.getElementById('vlrCompra').value);
+            const pesoVenda = parseFloat(document.getElementById('pesoVenda').value);
+            const dias = parseInt(document.getElementById('dias').value);
+            const custoDia = parseFloat(document.getElementById('custoDia').value);
+            const precoArroba = parseFloat(document.getElementById('precoArroba').value);
+
+            // Cálculos
+            const rendimento = 0.54; // Padrão de 54%
+            const arrobas = (pesoVenda * rendimento) / 15;
+            const faturamento = arrobas * precoArroba;
+            
+            const custoOperacional = dias * custoDia;
+            const investimentoTotal = vlrCompra + custoOperacional;
+            
+            const lucro = faturamento - investimentoTotal;
+            const roi = (lucro / investimentoTotal) * 100;
+
+            // Exibir resultados
+            document.getElementById('resultado').classList.remove('hidden');
+            document.getElementById('valorLucro').innerText = 'R$ ' + lucro.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            document.getElementById('resInvest').innerText = 'R$ ' + investimentoTotal.toFixed(2);
+            document.getElementById('resFat').innerText = 'R$ ' + faturamento.toFixed(2);
+            document.getElementById('resArroba').innerText = arrobas.toFixed(2) + ' @';
+            document.getElementById('resROI').innerText = roi.toFixed(2) + '%';
+        }
+    </script>
+</body>
+</html>
